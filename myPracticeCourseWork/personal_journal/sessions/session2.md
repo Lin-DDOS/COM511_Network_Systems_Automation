@@ -92,7 +92,6 @@ ssh 192.168.56.20
 ssh 192.168.56.30
 ```
 
-*Evidence:* No screenshot of this exercise was included in the Week 2 folder.
 
 ### Exercise 2.3 — Ansible ping
 
@@ -127,7 +126,7 @@ ansible-playbook playbook-facts-anddebug.yml \
 
 **Result:** The debug output reported `Debian` for `ansible_controller` and `ubuntu_1`, and `RedHat` for `rocky_1`. The play recap reported `ok=2`, `changed=0`, and `failed=0` on each host.
 
-![Ansible facts playbook output and play recap](session2-assets/ansible-facts.png)
+![Ansible facts playbook output and play recap](../images/session2/ansible2-2_playbook1.png)
 
 *Screenshot: The facts playbook identified the operating-system families and completed without failures.*
 
@@ -151,7 +150,6 @@ ansible-playbook playbook-all-apache.yml -i inventory.ini
 - http://192.168.56.30/
 - http://192.168.56.10/examplewebpage.html
 
-*Evidence:* No screenshots of these three Apache playbook runs were included in the Week 2 folder.
 
 ## Summary of learning
 
