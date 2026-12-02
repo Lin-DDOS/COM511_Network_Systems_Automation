@@ -39,7 +39,22 @@ This is relevant to the COM511 Network Systems Automation module because IaC sup
 
 ## Exercises and results
 *What exercises did you complete. What results. Screen shots and notes*
+### Exercise 1: Creating the GNS3 virtual machine
 
+Navigate to the GNS3 VM folder and deploy the virtual machine using Vagrant.
+
+```powershell
+cd sessions\session10\gns3-vm
+vagrant up
+```
+
+Vagrant uses the configuration files to create an Ubuntu 24.04 virtual machine in VirtualBox and run the provisioning script.
+
+The environment is designed to install GNS3, Ansible, a graphical desktop and other supporting software.
+
+**Expected result:** The Ubuntu virtual machine starts and provisioning completes.
+
+**Screenshot:** `gns3_vagrant_up.png`
 
 
 ## Summary of learning
