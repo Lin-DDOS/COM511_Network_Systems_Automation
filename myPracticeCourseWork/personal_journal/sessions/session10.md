@@ -55,7 +55,7 @@ The environment is designed to install GNS3, Ansible, a graphical desktop and ot
 **Expected result:** The Ubuntu virtual machine starts and provisioning completes.
 
 **Screenshot:** `gns3_vagrant_up.png`
-
+![Vagrant Up](../images/session10/Vagrant_GNS3_upp.png)
 
 ## Summary of learning
 *What did you learn through these exercises*
