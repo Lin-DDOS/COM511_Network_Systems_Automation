@@ -16,8 +16,16 @@ Ansible is an automation tools that allows network administrators to manage and 
 
 For Cisco IOS devices, Ansible can use the 'Network_cli' connection method to communicate with the device through its command-lin Interface (CLI)
 
-This is usefull in larger organisations with multiple network hardware/infrastructure 
+This is usefull in larger organisations with multiple network hardware/infrastructure, as it reduces repetitive manual configuration work and helps maintain consistency between devices.
 
+### GNS3 network emulation
+GNS3 allows users to build virtual network envrionments containing routers, switches and other network devices, Unlike basic network simulation, GNS3 can emulate supported network operating systems using technologies like Dynamips.
+
+For this session, GNS3 is installed inside an Ubuntu 24.04 virtual machine. This provides an environment where network devices cna be created and tested without physical networking hardware.
+
+The cisco router images is imported separately becuase GNS3 does not provide licensed Cisco images.
+
+Research: [GNS3 Documentation](https://docs.gns3.com/)
 
 ## Exercises and results
 *What exercises did you complete. What results. Screen shots and notes*
