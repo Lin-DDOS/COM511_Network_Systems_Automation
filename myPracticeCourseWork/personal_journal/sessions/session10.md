@@ -27,6 +27,16 @@ The cisco router images is imported separately becuase GNS3 does not provide lic
 
 Research: [GNS3 Documentation](https://docs.gns3.com/)
 
+### Vagrant and Infrastructure as Code
+
+Vagrant allows a virtual machine to be defined and deployed through configuration files.
+
+The command `vagrant up` creates and starts the virtual machine using the Vagrantfile and its provisioning scripts.
+
+This is an example of **Infrastructure as Code (IaC)** because the environment can be recreated from defined configurations rather than manually installing and configuring each component.
+
+This is relevant to the COM511 Network Systems Automation module because IaC supports repeatable deployments, consistency and easier management of infrastructure.
+
 ## Exercises and results
 *What exercises did you complete. What results. Screen shots and notes*
 
