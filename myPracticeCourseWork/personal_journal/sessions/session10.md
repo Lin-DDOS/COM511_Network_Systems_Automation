@@ -4,12 +4,19 @@
 
 ## Topics covered
 *What topics were covered in this session*
-
-
+- **Ansible:** Undestanding provisioning Network automation using Ansible
+- **GNS3:** Understanding the use of GNS3 (Graphical Network Simulator 3). A netwoek emulation platform used to create and test virtual network topologies.
+- **Remote Desktop Protocol (RDP):** A method of remotely accessing the graphical desktop fo the Ubuntu Virtual Machine.
+- **Cisco ISO and Dynamips:** Technologies used to emulate Cisco router for network configuration and testing.
 
 ## Personal Notes and research following this session
 *Which class sessions and personal research refers to technology in this proposal. Link to examples.*
+### Network automation with Ansible
+Ansible is an automation tools that allows network administrators to manage and configure devices without manually logging into each devcie indiidually.
 
+For Cisco IOS devices, Ansible can use the 'Network_cli' connection method to communicate with the device through its command-lin Interface (CLI)
+
+This is usefull in larger organisations with multiple network hardware/infrastructure 
 
 
 ## Exercises and results
