@@ -107,6 +107,48 @@ unzip -p c7200-adventerprisek9-mz.153-3.XB12.bin > c7200-adventerprisek9-mz.153-
 
 This helped me understand that GNS3 uses additional emulation software, such as Dynamips, to run supported Cisco IOS images.
 
+### Exercise 5: Creating the network topology
+
+After importing the router, the next stage involved creating the network environment.
+
+The purpose of the topology was to provide a virtual Cisco router that could communicate with the automation workstation.
+
+This is necessary because Ansible must be able to reach the router over a network connection before executing configuration tasks.
+
+![GNS3 network setup](../images/session10/network_setup.png)
+
+**Result:** The screenshot documents the network topology used for the practical exercises.
+
+### Exercise 6: Configuring the Cisco router
+
+The next exercise focused on configuring the Cisco router to support network communication and remote administration.
+
+For Ansible to manage a Cisco IOS router over SSH, the router requires a reachable IP address and suitable authentication settings.
+
+The router configuration was carried out using the Cisco IOS command-line interface.
+
+![Cisco router configuration](../images/session10/Router_Config.png)
+
+**Result:** This stage involved preparing the router for network connectivity and later automation tasks.
+
+It also demonstrated why initial device configuration is sometimes necessary before an automation tool can take over management.
+
+### Exercise 7: Testing network connectivity and SSH
+Before using Ansible, it is important to test whether the router can be reached across the network.
+The `ping` command was used to test IP connectivity.
+Ping uses Internet Control Message Protocol (ICMP) echo requests and replies to check whether a destination is reachable.
+
+![Network ping test](../images/session10/Test_ping.png)
+
+The next stage involved testing remote access to the Cisco router through SSH.
+
+SSH provides an encrypted connection for remotely managing network devices.
+
+![Router ping and SSH testing](../images/session10/Router_ping&ssh.png)
+
+**Result:** The screenshots document the network connectivity and SSH testing stage.
+
+This was an important part of troubleshooting because Ansible requires a working management connection before it can communicate with the router.
 
 ## Summary of learning
 *What did you learn through these exercises*
