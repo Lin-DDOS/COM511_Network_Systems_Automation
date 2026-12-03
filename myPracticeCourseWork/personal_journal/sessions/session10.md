@@ -150,5 +150,55 @@ SSH provides an encrypted connection for remotely managing network devices.
 
 This was an important part of troubleshooting because Ansible requires a working management connection before it can communicate with the router.
 
+### Exercise 8: Running an Ansible playbook
+
+After preparing the router and testing connectivity, the next exercise involved Ansible automation.
+
+Ansible uses an inventory file to identify managed devices and a YAML playbook to describe the tasks that should be executed.
+
+For Cisco IOS, commonly used inventory settings include:
+
+```yaml
+ansible_network_os: cisco.ios.ios
+ansible_connection: ansible.netcommon.network_cli
+```
+
+The inventory provides the connection information, while the playbook defines the automation tasks.
+
+The following screenshot records the Ansible inventory and YAML execution exercise.
+
+![Ansible inventory and YAML playbook execution](../images/session10/ansible_yml&ini_run.png)
+
+**Result:** The evidence documents an Ansible playbook execution against the lab environment.
+
+This exercise helped me understand how a network administrator can move from manual router configuration to using automation files.
+
+### Exercise 9: Testing Ansible idempotency
+
+The final exercise focused on testing idempotency.
+
+Ansible is designed so that supported configuration tasks can be executed repeatedly without unnecessarily modifying devices that already match the desired configuration.
+
+After applying the automation, the playbook was tested again to observe whether Ansible detected any further changes.
+
+![Ansible idempotency test](../images/session10/ansible_idempotency.png)
+
+**Result:** The screenshot documents the repeated Ansible execution used to investigate idempotency.
+
+The important distinction is between a task reporting `ok`, which generally indicates no change was required, and `changed`, which indicates that the module reported a modification.
+
+This concept is useful for network automation because it helps administrators maintain consistent configurations without repeatedly altering settings that are already correct.
+
 ## Summary of learning
 *What did you learn through these exercises*
+During this session, I learned how GNS3, Vagrant and Ansible can work together to support network automation.
+
+I developed a better understanding of how a virtual network environment can be deployed using Infrastructure as Code, how Cisco IOS routers can be emulated and how remote connections allow network devices to be managed.
+
+The practical exercises also showed the importance of configuring the router correctly before attempting automation. Network connectivity and SSH access must work before Ansible can manage the device.
+
+The most useful part of this session was working with Ansible inventories, YAML playbooks and idempotency testing. These demonstrated how network administration can move from manually configuring individual devices towards repeatable automation.
+
+From a cybersecurity perspective, I also learned that automation requires careful management. A configuration error in a playbook could affect multiple devices, while exposed SSH credentials could allow unauthorised administrative access.
+
+Overall, this session helped connect previous work on virtualisation and Infrastructure as Code with practical network automation.
