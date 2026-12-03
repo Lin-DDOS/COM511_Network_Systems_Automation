@@ -37,6 +37,16 @@ This is an example of **Infrastructure as Code (IaC)** because the environment c
 
 This is relevant to the COM511 Network Systems Automation module because IaC supports repeatable deployments, consistency and easier management of infrastructure.
 
+### Idempotency
+I learnt about **idempotency**.
+Idempotency means taht running the same automation task multiple times should produce the same desired configuration without making unncessary changes. 
+For example, if an Ansible playbook configures a router hostname, running it again should not modify the router if the hostname is already correct.
+Ansible reports the outcomes of tasks using statuses such as `ok`, `changed` and `failed`.
+
+This is particularly important in network automation because unnecessary configuration changes can introduce errors or interrupt network services.
+
+Research: [Ansible Cisco IOS Configuration](https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_config_module.html)
+
 ## Exercises and results
 *What exercises did you complete. What results. Screen shots and notes*
 ### Exercise 1: Creating the GNS3 virtual machine
@@ -64,6 +74,38 @@ Once the VM is loaded, brief stated that "The mouse and keyboard are not working
 
 **Screenshot:** `Remote Desktop Connection`
 ![RDC](../images/session10/Remote_connection.png)
+
+### Exercise 3: Load up GNS3
+
+Due to the issue of running GNS on Ubuntu 24.04, we need to first stop and disable gns3 in terminal by:
+
+```powershell
+sudo systemctl stop gns3
+sudo systemctl disable gns3
+```
+then load it back up by:
+
+```powershell
+gns3
+```
+**Screenshot:** `Loading up GNS3`
+![GNS3](../images/session10/gns3_open.png)
+
+### Exercise 4: Importing Cisco router images
+
+Download the provided Cisco IOS from SOL page then place it within the `router-images` folder found within `C:\devel2\COM511_Network_Systems_Automation\sessions\session10\gns3-vm`
+
+Then within the VM, unzip the images file by open a new terminal and enter:
+```powershell
+unzip -p c7200-adventerprisek9-mz.153-3.XB12.bin > c7200-adventerprisek9-mz.153-3.XB12.image
+```
+**Screenshot:** `unzip image`
+![unzip](../images/session10/unzip.png)
+**Screenshot:** `Router import`
+![unzip](../images/session10/Router_Import.png)
+**Result:** The evidence documents the image preparation and import stage.
+
+This helped me understand that GNS3 uses additional emulation software, such as Dynamips, to run supported Cisco IOS images.
 
 
 ## Summary of learning
