@@ -54,8 +54,17 @@ The environment is designed to install GNS3, Ansible, a graphical desktop and ot
 
 **Expected result:** The Ubuntu virtual machine starts and provisioning completes.
 
-**Screenshot:** `gns3_vagrant_up.png`
+**Screenshot:** `Vagrant up and running`
 ![Vagrant Up](../images/session10/Vagrant_GNS3_upp.png)
+![Vagrant status](../images/session10/Vagrant_GNS3_up2.png)
+
+### Exercises 2: Connecting through remote Desktop 
+
+Once the VM is loaded, brief stated that "The mouse and keyboard are not working", thus we will be using the Remote Desktop Connection to connect to the machine via our laptop and entering the ip address of `192.168.56.10`.
+
+**Screenshot:** `Remote Desktop Connection`
+![RDC](../images/session10/Remote_connection.png)
+
 
 ## Summary of learning
 *What did you learn through these exercises*
