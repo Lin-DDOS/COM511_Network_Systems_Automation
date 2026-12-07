@@ -43,7 +43,27 @@ vagrant status
 
 `vagrant status` shows the controller, both Ubuntu guests and the additional `ubuntu_bind` VM running. My first SSH command failed because I used `ansible_controller` instead of the Vagrant machine name `ansible_controler`. After correcting the spelling, I got into the Ubuntu VM. The SSH connection to `192.168.100.254` then showed a broken-pipe error, so I would still need to check that connection.
 
+### Exercise 3.2: DHCP and DNS configuration
 
+The next part of the exercise was to work through the Ansible configuration for `dnsmasq` and see how the server settings are generated from the inventory.
+
+```bash
+# From the Ansible controller, in the example's shared folder
+cd /vagrant/ansible/project-ansible3-1
+ansible-playbook -i inventory/dev/hosts.ini setup-dnsmasq-server.yml
+```
+
+![Ansible dnsmasq playbook](../images/session3/Screenshot%202026-10-14%20120837.png)
+
+The playbook finished with `ok=12`, `changed=8`, `unreachable=0` and `failed=0`. It generated DHCP reservations for `ubuntu-1` (`192.168.100.10`) and `ubuntu-2` (`192.168.100.20`) and local DNS entries for both machines.
+
+![dnsmasq service status](../images/session3/Screenshot%202026-10-14%20120916.png)
+
+I checked `sudo systemctl status dnsmasq` and it showed `active (running)`. There was also a `resolvconf` message about the missing `dbus-org.freedesktop.resolve1.service`, but the `dnsmasq` service still started. These screenshots confirm the playbook and service status, not a completed DNS lookup from a client.
+
+The course example also uses `setup-guest-dns.yml` to set the guests' DNS server, followed by lookup tests. That showed me why setting up a service and configuring the clients to use it are two separate steps.
 
 ## Summary of learning
-*What did you learn through these exercises*
+
+I learned how Ansible can be used for more than installing software. In this example it creates the DHCP/DNS configuration that the other machines depend on. The main thing I took from it was to check the result from the client side, not just assume everything works because the playbook ran. This also gives me a practical example to refer back to when working on DHCP and DNS for ACME.
+
