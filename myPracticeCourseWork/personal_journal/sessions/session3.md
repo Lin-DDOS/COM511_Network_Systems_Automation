@@ -12,7 +12,7 @@
 
 ## Personal Notes and research following this session
 
-This session carried on from the Ansible and Vagrant work in Session 2. Rather than installing a web server, the example uses Ansible to configure network services. I found this useful because DHCP and DNS are services I could use in the ACME network proposal.
+This session carried on from the Ansible and Vagrant work in Session 2. Rather than installing a web server, the example uses Ansible to configure network services.
 
 The lab has an `ansible_controller` and two Ubuntu clients on the internal `dhcp_network`. The controller's address is `192.168.100.254`. Because the network is isolated from the host's usual VirtualBox DHCP service, it is easier to see where the addresses are coming from.
 
