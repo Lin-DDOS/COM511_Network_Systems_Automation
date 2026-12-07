@@ -27,14 +27,21 @@ Research and lab resources:
 - [DNS concepts: RFC 1034](https://www.rfc-editor.org/rfc/rfc1034)
 
 
-
-## Personal Notes and research following this session
-*Which class sessions and personal research refers to technology in this proposal. Link to examples.*
-
-
-
 ## Exercises and results
-*What exercises did you complete. What results. Screen shots and notes*
+
+### Exercise 3.1: Setting up the lab machines
+
+I worked with the Vagrant example that defines an Ansible controller and two Ubuntu clients. The first part was to look at the Vagrant network settings, particularly the internal network and assigned MAC addresses.
+
+```bash
+cd sessions/session3/vagrant-examples/example3-1
+vagrant up
+vagrant status
+```
+
+![Session 3 example environment](../images/session3/example3-1.png)
+
+`vagrant status` shows the controller, both Ubuntu guests and the additional `ubuntu_bind` VM running. My first SSH command failed because I used `ansible_controller` instead of the Vagrant machine name `ansible_controler`. After correcting the spelling, I got into the Ubuntu VM. The SSH connection to `192.168.100.254` then showed a broken-pipe error, so I would still need to check that connection.
 
 
 
