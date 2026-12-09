@@ -44,8 +44,37 @@ This session builds upon Session 3 DHCP concepts.
 
 ## Exercises and results
 *What exercises did you complete. What results. Screen shots and notes*
+### Exercise 4.1: PXE server and client environment
 
+The lab instructions start the PXE server first, then the client VM.
 
+```bash
+# From the vagrant-pxe example folder
+cd server
+vagrant up
+
+# In another terminal, from the vagrant-pxe example folder
+cd client
+vagrant up
+```
+
+The client is expected to show a boot menu with Ubuntu installation options over HTTP or NFS, plus a local boot option. The intended test is to install Ubuntu, restart the client, and use **Local Boot** to check that Ubuntu has replaced Rocky Linux.
+
+I have not attached screenshots for Session 4 in my personal evidence folder, so I am keeping this as a description of the lab rather than claiming that I completed and verified the installation.
+
+### Exercise 4.2: Looking at the NFS share
+
+The session notes also include an NFS test from the PXE server. The share provides installation files to the client over the network.
+
+```bash
+mkdir -p /mnt/nfs/shared1
+mount 192.168.0.254:/srv/nfs/pxe/ubuntu/iso /mnt/nfs/shared1
+ls /mnt/nfs/shared1
+umount /mnt/nfs/shared1
+```
+
+The final challenge was to use Ansible to install Apache on the newly installed Ubuntu machine. This connects the installation stage to the configuration work from earlier sessions.
 
 ## Summary of learning
-*What did you learn through these exercises*
+
+I learned that DHCP can be part of a larger deployment process, not just network addressing. PXE allows a computer to install its operating system from a network server, and Ansible can then take over the software configuration afterwards. I also understood why a deployment script can finish with an SSH error even though the operating system itself has installed. I would need a screenshot of the final Ubuntu boot to show this as a completed practical exercise.
