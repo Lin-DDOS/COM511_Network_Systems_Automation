@@ -20,7 +20,15 @@ During this session I learned how Docker can be used to run applications in sepa
 
 ## Exercises and results
 *What exercises did you complete. What results. Screen shots and notes*
+### Exercise 5.1: Preparing the Ubuntu and Apache environment
 
+I first worked with the Ubuntu environment and updated the available packages before testing Apache.
+
+![Updating packages](../images/session5/aptUpdate.png)
+
+![Starting Apache](../images/session5/apacheStart.png)
+
+This helped me understand the installation steps before moving them into a Dockerfile.
 
 
 ## Summary of learning
