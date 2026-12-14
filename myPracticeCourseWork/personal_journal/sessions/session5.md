@@ -30,6 +30,37 @@ I first worked with the Ubuntu environment and updated the available packages be
 
 This helped me understand the installation steps before moving them into a Dockerfile.
 
+### Exercise 5.2: Creating and running a Docker image
+
+The next stage was to use a Dockerfile to define the Apache container and then build and run it.
+
+![Dockerfile](../images/session5/dockerFile.png)
+
+![Dockerfile and running the container](../images/session5/dockerFile%26Run.png)
+
+![Docker run](../images/session5/DockerRUN.png)
+
+Using a Dockerfile makes more sense than manually repeating the same setup, because the image can be built again from the file.
+
+### Exercise 5.3: Checking and managing the containers
+
+I used Docker commands to check the running containers, access a container terminal and stop it when finished.
+
+```bash
+docker ps
+docker exec -it <container-name> bash
+docker stop <container-name>
+```
+
+![Docker container status](../images/session5/dockerPS.png)
+
+![Docker exec](../images/session5/dockerEXEC.png)
+
+![Stopping a container](../images/session5/dockerStop.png)
+
+I also worked with more than one Apache container so that the web servers could be reached through different mapped ports.
+
+![Two Apache containers](../images/session5/docker2Apache.png)
 
 ## Summary of learning
 *What did you learn through these exercises*
