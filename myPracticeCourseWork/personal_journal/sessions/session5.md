@@ -62,5 +62,21 @@ I also worked with more than one Apache container so that the web servers could 
 
 ![Two Apache containers](../images/session5/docker2Apache.png)
 
+### Exercise 5.4: Testing container networking
+
+Finally, I checked the network interfaces, routing information and connectivity inside the containers.
+
+![Container network interface](../images/session5/ifconfig.png)
+
+![Second network interface view](../images/session5/ifconfig2.png)
+
+![Container routing table](../images/session5/route.png)
+
+![Ping connectivity test](../images/session5/ping.png)
+
+These screenshots helped me connect Docker networking to the IP addressing and routing topics covered earlier in the module.
+
 ## Summary of learning
-*What did you learn through these exercises*
+
+I learned how to build and run a Docker image and manage containers from the terminal. The main difference I noticed from Vagrant was how quickly containers can be created and started. I also learned that containers still need networking to communicate with each other and the host. This session prepared me for using Docker Compose to run several services together in Session 6.
+
