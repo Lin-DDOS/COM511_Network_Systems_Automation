@@ -28,9 +28,58 @@ Research and lab resources:
 - [Semaphore UI documentation](https://docs.semaphoreui.com/)
 
 ## Exercises and results
-*What exercises did you complete. What results. Screen shots and notes*
 
+### Exercise 7.1: Starting OpenNMS
 
+I used the provided Docker Compose example to start the OpenNMS environment and its supporting containers.
+
+```bash
+docker compose up -d
+```
+
+![OpenNMS Compose startup](../images/session7/7-1/dockerup.png)
+
+Once the services were running, I opened the OpenNMS web interface and looked at the monitoring dashboard.
+
+![OpenNMS interface](../images/session7/7-1/openms.png)
+
+![Default OpenNMS view](../images/session7/7-1/default.png)
+
+### Exercise 7.2: Monitoring nodes and checking connectivity
+
+The next part of the lab involved looking at discovered nodes and the Minion component.
+
+![OpenNMS nodes](../images/session7/7-1/nodes.png)
+
+![OpenNMS Minion](../images/session7/7-1/minion.png)
+
+I used ping and configuration checks to investigate communication with the monitoring components. The exercise also introduces SNMP, which can provide more detail than a simple reachability test.
+
+![Minion ping test](../images/session7/7-1/minionPing.png)
+
+![Ping and SNMP testing](../images/session7/7-1/pingNetsnmp.png)
+
+![Monitoring configuration](../images/session7/7-1/showconfig.png)
+
+The main point of this exercise was to understand how a monitoring system identifies devices and checks whether services are reachable.
+
+After the tests, I recorded the shutdown of the Compose environment.
+
+![Stopping the OpenNMS containers](../images/session7/7-1/dockerDown.png)
+
+### Exercise 7.3: Using Ansible Semaphore UI
+
+For the second part of the session, I worked with the Semaphore example. The course supplies a Compose environment and example Ansible projects that can be managed through the web interface.
+
+![Semaphore UI](../images/session7/7-2/sempahore.png)
+
+The example connects tasks with an inventory and playbook, allowing Ansible automation to be launched and its output viewed from the browser.
+
+![Semaphore task templates and statuses](../images/session7/7-2/sempahoreTask.png)
+
+The screenshot shows five task templates, including Apache install and uninstall tasks, each with a green **Success** status. This was useful because the web UI gives a record of which tasks have been run, rather than relying only on terminal history.
 
 ## Summary of learning
-*What did you learn through these exercises*
+
+I learned how Docker Compose can be used for network management tools, not just web applications. OpenNMS showed me the monitoring side of infrastructure management, while Semaphore showed how Ansible tasks can be made easier to run and track. From a cybersecurity point of view, both are useful: monitoring can help identify outages and unexpected changes, while controlled automation can reduce mistakes from repeated manual work. I would also need to secure the dashboards and credentials before using either tool in a real network.
+
